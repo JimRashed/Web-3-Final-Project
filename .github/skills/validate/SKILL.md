@@ -30,6 +30,9 @@ The agent must independently verify all of the following criteria:
    - **Happy Path:** Valid input scenarios resulting in expected `200 OK` or `201 Created` statuses.
    - **Validation / Guard Clause:** Malformed input, null checks, or boundary values producing `400 Bad Request`.
    - **Error / Resource States:** Missing entities returning `404 Not Found`, or conflicts returning `409 Conflict`.
+   - **Failure Across Stores:** For operations that write to multiple stores, verify that a failure after the first write preserves the previously saved data and any references to it. Verify by reading the saved state back.
+   - **File Uploads:** Verify content validation with valid and malformed fixtures, including malformed files with a matching media type or signature. Through the HTTP endpoint, verify that a valid file at the inclusive size limit succeeds and that a file over the limit is rejected without changing saved state.
+   - **Protected Operations and Ownership:** Verify unauthenticated, insufficient-permission, and authorized outcomes for each protected operation. For account-owned data, use distinct values for two accounts and verify both accounts' saved state after one account writes.
 3. **No Flakiness or Ordering Dependencies:** Tests must pass when executed in parallel or independently.
 4. **Clean Diff Check:**
    - Zero compilation warnings.
