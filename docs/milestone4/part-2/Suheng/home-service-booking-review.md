@@ -143,6 +143,22 @@ The three new items are linked as children of their milestone item
 Security and Private Profile Pictures"). **No owner was assigned by the reviewer**; the owning team assigns
 its own owner.
 
+### Screenshots of the filed items
+
+Captured from their Azure Boards on 2026-11-30, after filing, as proof that the items exist in their
+tracker rather than only in this record.
+
+| File | What it shows |
+|---|---|
+| [work-items-overview.png](evidence/work-items-overview.png) | the `Issues` list, newest first: #65, #64, #63, all `To Do`, unassigned, tagged `Milestone 4` |
+| [work-item-63.png](evidence/work-item-63.png) | #63 in full: title, tags, state, area/iteration, description, evidence and acceptance criteria |
+| [work-item-64.png](evidence/work-item-64.png) | #64 in full, the same layout |
+| [work-item-65.png](evidence/work-item-65.png) | #65 in full, the same layout |
+
+There is no screenshot for #59 because nothing new was created there: the evidence was added as a comment on
+their existing item, which the link above opens.
+
+
 ## Guidance change in our repository
 
 The same missing checks apply to us: our `.github/skills/code-review/SKILL.md` security section asked only
