@@ -36,7 +36,11 @@ this review did not reproduce them.
 
 ### F1 — Set a private cache policy on picture reads
 
-**P2 · Profile picture.** `GET /users/me/picture` returns the stored bytes with no cache headers. A private
+**P2 · Profile picture.** Their own item
+[#59](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/59) already covers
+this, so evidence was added there instead of filing a duplicate.
+
+`GET /users/me/picture` returns the stored bytes with no cache headers. A private
 image can therefore be kept by the browser or an intermediary after the session ends, and is served
 without `X-Content-Type-Options: nosniff`.
 
@@ -52,6 +56,8 @@ Acceptance criteria
 - [ ] A test asserts both headers, so a future refactor cannot silently drop them.
 
 ### F2 — Define and test what a non-multipart upload receives
+
+**Filed: [#63](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/63).**
 
 **P2 · Tests.** The upload route accepts only `multipart/form-data`. A request with another content type
 was observed as `403` in the test host, the probe test was then **deleted**, and the contract records the
@@ -72,6 +78,8 @@ Acceptance criteria
 
 ### F3 — Reject oversized uploads before the body is buffered
 
+**Filed: [#64](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/64).**
+
 **P3 · Profile picture.** The 5 MiB limit is checked on the bound `IFormFile`, i.e. after the multipart body
 has been read and buffered. No request-size or multipart limit is configured anywhere in the solution, so
 the effective ceiling is the host default rather than the documented 5 MiB, and a large body is accepted
@@ -89,6 +97,8 @@ Acceptance criteria
 - [ ] A test proves a body well above the limit is rejected and leaves the saved picture unchanged.
 
 ### F4 — Stop telling the agent to skip the authorization check
+
+**Filed: [#65](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/65).**
 
 **P2 · Agent guidance.** The `api-endpoints` skill instructs the agent to "Check authorization behavior only
 where authorization is actually implemented". That is inverted: the case that most needs reporting is a
@@ -120,10 +130,18 @@ Acceptance criteria
 
 ## Tracker outcome
 
-Their Azure Boards work items are **not readable with a read-only Code token** (`GET /_apis/wit/workitems`
-returned `401`), so this review could not search the tracker for duplicates or file anything. Four finished
-drafts are in [`home-service-booking-issues.md`](home-service-booking-issues.md); the owning team is asked
-to search, then create them. No owner was assigned by the reviewer.
+Their Azure Boards were read with a token that has **Work Items: Read and write**, so this time the tracker
+was searched before anything was filed. **58 existing work items** were listed.
+
+- **[#59](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/59)** — "User.Api: add Cache-Control and nosniff headers to the picture response", state *To Do*. It already covers F1, so evidence (code line, their own threat-model line, the missing header assertion, suggested acceptance) was **added as a comment** instead of filing a duplicate.
+- **[#63](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/63)** — created for F2, "define and test the status a non-multipart picture upload receives", P2, tagged *Milestone 4; review; tests*.
+- **[#64](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/64)** — created for F3, "enforce the documented picture size limit before the body is buffered", P3, tagged *Milestone 4; review; profile picture*.
+- **[#65](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/65)** — created for F4, "correct the api-endpoints skill that tells the agent to skip the authorization check", P2, tagged *Milestone 4; review; agent guidance*.
+
+The three new items are linked as children of their milestone item
+[#39](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/39) ("Milestone 4 –
+Security and Private Profile Pictures"). **No owner was assigned by the reviewer**; the owning team assigns
+its own owner.
 
 ## Guidance change in our repository
 
@@ -135,5 +153,6 @@ other team's route names, class names or product name were added.
 
 ## Human confirmation
 
-Pending. The reviewer recorded these four findings; a human on the reviewing team confirms each one before
-any work item is filed, and the confirmation is recorded here with its date.
+**Confirmed by Suheng Li (reviewing team) on 2026-11-30**, who approved filing the findings. Four findings
+were presented, all four were retained; the reviewer filed three new items and added evidence to one
+existing item.

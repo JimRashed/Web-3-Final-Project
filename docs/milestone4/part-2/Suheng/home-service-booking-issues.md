@@ -1,9 +1,16 @@
 # Work-item drafts — Home Service Booking Platform
 
-Four drafts from the [review record](home-service-booking-review.md), reviewed at course revision `1ec5c23`
-on `milestone-4`. The reviewer's read-only token could not read or write this team's Azure Boards work
-items (`401`), so these are drafts for the owning team to search and file. The owning team assigns the
-owner.
+**Filed on 2026-11-30.** These were drafted from the [review record](home-service-booking-review.md) at
+course revision `1ec5c23` on `milestone-4`, then searched against their tracker (58 existing items) before
+filing. D1 was already tracked, so its evidence was added there; D2–D4 were created and linked under their
+milestone item #39. **The owning team assigns the owner** — the reviewer assigned nobody.
+
+| Draft | Outcome |
+|---|---|
+| D1 — private cache policy | evidence added to their existing [#59](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/59) |
+| D2 — non-multipart upload status | created as [#63](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/63) |
+| D3 — upload limit before binding | created as [#64](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/64) |
+| D4 — agent guidance | created as [#65](https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/65) |
 
 Each draft is written to be pasted into a GitHub issue or an Azure DevOps work item with the field names
 used by this milestone.
