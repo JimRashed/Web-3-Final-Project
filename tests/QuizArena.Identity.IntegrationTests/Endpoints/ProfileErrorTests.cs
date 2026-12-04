@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Reflection;
 using System.Text;
 using FluentAssertions;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.SqlClient;
@@ -95,6 +96,8 @@ public sealed class ProfileErrorTests : IClassFixture<IdentityApiFactory>
     [InlineData("GET", "unexpected", HttpStatusCode.InternalServerError)]
     [InlineData("PUT", "unexpected-wrapping-domain-wrapping-transient", HttpStatusCode.InternalServerError)]
     [InlineData("GET", "unexpected-wrapping-domain-wrapping-transient", HttpStatusCode.InternalServerError)]
+    [InlineData("PUT", "body-truncated", HttpStatusCode.BadRequest)]
+    [InlineData("PUT", "body-slow", HttpStatusCode.RequestTimeout)]
     public async Task PictureRoutes_WhenApplicationFails_ReturnSafeContractProblem(string method, string scenario, HttpStatusCode expected)
     {
         // Arrange: domain outcomes wrap a transient SQL cause; it must not turn them into 503 (#144).
@@ -111,6 +114,9 @@ public sealed class ProfileErrorTests : IClassFixture<IdentityApiFactory>
             "timeout" => new TimeoutException(Sentinel),
             "sql-timeout" => SqlFailure(-2),
             "sql-throttled" => SqlFailure(40613),
+            // Kestrel stops the body read when the client disconnects early or sends too slowly (#179).
+            "body-truncated" => new BadHttpRequestException("Request body too small", StatusCodes.Status400BadRequest),
+            "body-slow" => new BadHttpRequestException("Request body too slow", StatusCodes.Status408RequestTimeout),
             _ => throw new ArgumentOutOfRangeException(nameof(scenario)),
         };
 
