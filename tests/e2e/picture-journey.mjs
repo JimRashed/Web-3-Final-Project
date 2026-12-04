@@ -115,14 +115,24 @@ try {
   check('Both accounts have a profile before any picture work', profileA === 200 && profileOther === 200,
     `a=${profileA} other=${profileOther}`);
 
-  const before = await call(deviceA, 'GET', '/api/users/me/picture');
-  check('A player without a picture gets 404, not an error', [200, 404].includes(before.status), `status=${before.status}`);
+  // The third account is the isolation reference. A first run finds no picture; a rerun finds its own.
+  // Record that state instead of assuming 404, so the same data can be reused (#181 review).
+  const otherMetaBefore = await call(other, 'GET', '/api/users/me');
+  const otherPictureBefore = otherMetaBefore.json?.picture ?? null;
+  const otherBytesBefore = await call(other, 'GET', '/api/users/me/picture');
+  check('The third account starts from a known picture state', [200, 404].includes(otherBytesBefore.status),
+    `status=${otherBytesBefore.status} version=${otherPictureBefore?.version ?? 'none'}`);
+  if (otherBytesBefore.status === 404) {
+    check('An account with no picture gets 404, not an error', true, 'status=404');
+  } else {
+    console.log(`NOTE  Third account already owns a picture (version ${otherPictureBefore?.version}); the 404 case ran on an earlier run, and isolation is asserted against its own state instead`);
+  }
 
   const upload = await call(deviceA, 'PUT', '/api/users/me/picture', PNG1, 'image/png');
   check('A uploads a PNG and the profile comes back with its metadata',
-    upload.status === 200 && upload.json?.picture?.contentType === 'image/png',
-    `status=${upload.status} contentType=${upload.json?.picture?.contentType}`);
-  const firstVersion = upload.json?.picture?.version;
+    upload.status === 200 && upload.json?.picture?.contentType === 'image/png' && Number.isInteger(upload.json?.picture?.version),
+    `status=${upload.status} contentType=${upload.json?.picture?.contentType} version=${upload.json?.picture?.version}`);
+  const uploaded = upload.json?.picture;
 
   const readB = await call(deviceB, 'GET', '/api/users/me/picture');
   check('B retrieves the same bytes without sharing a session',
@@ -130,21 +140,57 @@ try {
   check('The bytes are private and never stored by a shared cache',
     readB.cache === 'private, no-store' && readB.nosniff === 'nosniff', `cache=${readB.cache} nosniff=${readB.nosniff}`);
 
+  const metaB = await call(deviceB, 'GET', '/api/users/me');
+  check('B reads the same picture reference A was given, not just the same bytes',
+    metaB.status === 200 && metaB.json?.picture?.version === uploaded?.version &&
+      metaB.json?.picture?.contentType === uploaded?.contentType &&
+      Boolean(metaB.json?.picture?.updatedAt),
+    `version=${metaB.json?.picture?.version} expected=${uploaded?.version} contentType=${metaB.json?.picture?.contentType}`);
+
   const replace = await call(deviceA, 'PUT', '/api/users/me/picture', PNG2, 'image/png');
   check('A replaces the picture and the version increments',
-    replace.status === 200 && replace.json?.picture?.version === firstVersion + 1,
-    `version=${firstVersion} -> ${replace.json?.picture?.version}`);
+    replace.status === 200 && replace.json?.picture?.version === uploaded?.version + 1,
+    `version=${uploaded?.version} -> ${replace.json?.picture?.version}`);
+  const replaced = replace.json?.picture;
+
   const afterReplace = await call(deviceB, 'GET', '/api/users/me/picture');
   check('B sees the replacement, so the store is shared rather than per-device',
     afterReplace.status === 200 && digest(afterReplace.bytes) === digest(PNG2));
+  const metaAfterReplace = await call(deviceB, 'GET', '/api/users/me');
+  check('B sees the replacement reference too, not only the bytes',
+    metaAfterReplace.json?.picture?.version === replaced?.version &&
+      metaAfterReplace.json?.picture?.contentType === replaced?.contentType,
+    `version=${metaAfterReplace.json?.picture?.version} expected=${replaced?.version}`);
 
-  const thirdRead = await call(other, 'GET', '/api/users/me/picture');
-  check("A third account cannot read A's picture through its own session", thirdRead.status === 404 || digest(thirdRead.bytes) !== digest(PNG2),
-    `status=${thirdRead.status}`);
+  // Isolation is "A's writes did not move the third account", which holds whether that account has a
+  // picture of its own or none at all.
+  const otherBytesAfterA = await call(other, 'GET', '/api/users/me/picture');
+  const otherMetaAfterA = await call(other, 'GET', '/api/users/me');
+  check("A's uploads did not change the third account's picture",
+    otherBytesAfterA.status === otherBytesBefore.status &&
+      (otherBytesBefore.status !== 200 || digest(otherBytesAfterA.bytes) === digest(otherBytesBefore.bytes)) &&
+      JSON.stringify(otherMetaAfterA.json?.picture ?? null) === JSON.stringify(otherPictureBefore),
+    `before=${otherBytesBefore.status}/${otherPictureBefore?.version ?? 'none'} after=${otherBytesAfterA.status}/${otherMetaAfterA.json?.picture?.version ?? 'none'}`);
+
+  const metaABeforeThirdWrite = await call(deviceA, 'GET', '/api/users/me');
+  const expectedOtherVersion = otherPictureBefore ? otherPictureBefore.version + 1 : 1;
   const thirdReplace = await call(other, 'PUT', '/api/users/me/picture', PNG1, 'image/png');
-  check('A third account can only replace its own picture', thirdReplace.status === 200);
+  check("A third account can only replace its own picture",
+    thirdReplace.status === 200 &&
+      thirdReplace.json?.picture?.version === expectedOtherVersion &&
+      thirdReplace.json?.picture?.contentType === 'image/png',
+    `status=${thirdReplace.status} version=${thirdReplace.json?.picture?.version} expected=${expectedOtherVersion}`);
+
+  const metaAAfterThirdWrite = await call(deviceA, 'GET', '/api/users/me');
+  check("The third account's upload did not move A's picture reference either",
+    metaAAfterThirdWrite.json?.picture?.version === metaABeforeThirdWrite.json?.picture?.version &&
+      metaAAfterThirdWrite.json?.picture?.updatedAt === metaABeforeThirdWrite.json?.picture?.updatedAt,
+    `version=${metaAAfterThirdWrite.json?.picture?.version} updatedAt=${metaAAfterThirdWrite.json?.picture?.updatedAt}`);
+
   const stillMine = await call(deviceA, 'GET', '/api/users/me/picture');
-  check("The third account's upload did not touch A's picture", digest(stillMine.bytes) === digest(PNG2));
+
+  check("The third account's upload did not touch A's picture bytes", digest(stillMine.bytes) === digest(PNG2));
+
 
   const unauthenticated = await fetch(`${identity}/api/users/me/picture`);
   check('The route refuses an unauthenticated read', unauthenticated.status === 401, `status=${unauthenticated.status}`);
@@ -152,7 +198,8 @@ try {
   const wrongType = await call(deviceA, 'PUT', '/api/users/me/picture', Buffer.from('not an image'), 'text/plain');
   check('An unsupported content type is refused', wrongType.status === 415, `status=${wrongType.status}`);
   const mismatched = await call(deviceA, 'PUT', '/api/users/me/picture', JPEG, 'image/png');
-  check('Magic bytes that do not match the declared type are refused', [400, 415].includes(mismatched.status), `status=${mismatched.status}`);
+  check('Magic bytes that do not match the declared type are refused with 400',
+    mismatched.status === 400, `status=${mismatched.status}`);
   const tooBig = await call(deviceA, 'PUT', '/api/users/me/picture', Buffer.alloc(2_097_153, 1), 'image/png');
   check('One byte over the 2 MiB limit is refused', tooBig.status === 413, `status=${tooBig.status}`);
   const kept = await call(deviceA, 'GET', '/api/users/me/picture');

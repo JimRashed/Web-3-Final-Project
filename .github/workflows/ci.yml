@@ -114,3 +114,19 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  contracts:
+    name: contract inventory and answer-key check
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The public contracts are the security boundary for the answer key: a regression here would let a
+      # player read the answers, so it runs on every push and pull request rather than by hand (#175).
+      - name: Validate the committed contracts
+        run: node contracts/validate-contracts.mjs
