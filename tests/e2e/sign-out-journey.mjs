@@ -17,6 +17,20 @@ const digest = (bytes) => (bytes ? createHash('sha256').update(Buffer.from(bytes
 
 const app = 'http://localhost:5173';
 const identity = 'http://localhost:5101';
+const tokenEndpoint = 'http://localhost:8080/realms/quizarena/protocol/openid-connect/token';
+const clientId = 'quizarena-client';
+
+/** Exchanges a refresh token the way the SPA does, and returns the new access token. */
+async function refreshB(refreshToken) {
+  if (!refreshToken) return { status: 0 };
+  const response = await fetch(tokenEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'refresh_token', client_id: clientId, refresh_token: refreshToken }),
+  });
+  const payload = await response.json().catch(() => null);
+  return { status: response.status, token: payload?.access_token };
+}
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 
 async function signIn(label) {
@@ -25,7 +39,10 @@ async function signIn(label) {
   const state = { token: undefined, pictureReadsAfterSignOut: 0, signedOutAt: 0 };
   page.on('response', async (response) => {
     if (response.url().includes('/protocol/openid-connect/token') && response.request().method() === 'POST') {
-      state.token = (await response.json().catch(() => null))?.access_token;
+      const payload = await response.json().catch(() => null);
+      if (payload?.access_token) state.token = payload.access_token;
+      // The refresh token is what proves B's Keycloak session survived A's sign-out (#182 review).
+      if (payload?.refresh_token) state.refresh = payload.refresh_token;
     }
   });
   page.on('request', (request) => {
@@ -97,12 +114,23 @@ try {
   check("A's page makes no picture requests after sign-out", a.state.pictureReadsAfterSignOut === 0,
     `requests=${a.state.pictureReadsAfterSignOut}`);
 
-  // B never signed in again: its session and its access to the private picture must survive A's sign-out.
-  const afterSignOutB = await call(b.state.token, 'GET', '/api/users/me/picture');
-  check('B still reads the picture with 200 and the same bytes', afterSignOutB.status === 200 && digest(afterSignOutB.bytes) === digest(stored.bytes),
+  // Reusing B's pre-sign-out token would pass even if B's session had ended, so B now refreshes it the way
+  // the client does: a refresh_token grant against Keycloak, then the picture with the new access token.
+  const refreshed = await refreshB(b.state.refresh);
+  check('B can still refresh its session after A signed out', refreshed.status === 200 && Boolean(refreshed.token),
+    `status=${refreshed.status}`);
+  check("The refreshed token is a new credential, not B's old one", refreshed.token && refreshed.token !== b.state.token);
+
+  const afterSignOutB = await call(refreshed.token ?? b.state.token, 'GET', '/api/users/me/picture');
+  check('B reads the picture with the refreshed session', afterSignOutB.status === 200 && digest(afterSignOutB.bytes) === digest(stored.bytes),
     `status=${afterSignOutB.status} hash=${digest(afterSignOutB.bytes)}`);
-  const bPageStillIn = await b.page.locator('.player-name').count();
-  check('B is still signed in in its own browser context', bPageStillIn > 0);
+
+  // The tab itself must also still be authenticated: reload it and let the client renew, then look for the
+  // signed-in header rather than for text that was rendered before the sign-out.
+  await b.page.reload();
+  await b.page.waitForTimeout(2000);
+  const bPageStillIn = await b.page.getByRole('button', { name: 'Sign out' }).count();
+  check('B is still signed in after a reload', bPageStillIn > 0, `sign-out buttons=${bPageStillIn}`);
 
   // Recorded, not hidden: Keycloak logout ends the SSO session, it does not revoke an issued access token.
   const staleToken = await call(a.state.token, 'GET', '/api/users/me/picture');
