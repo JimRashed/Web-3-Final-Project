@@ -22,6 +22,10 @@ Evaluate changes across five distinct axes:
 4. **Security & Validation:**
    * Input sanitization and model validation applied before domain logic runs.
    * No sensitive credentials or hardcoded keys exposed.
+   * Every endpoint that reads or writes user data declares a named authorization policy, and the owner is resolved from the validated token rather than from a request ID, and a route with no policy is a finding rather than a reason to skip the check.
+   * Private binary responses (images, exports, documents) set a private cache policy and disable content sniffing.
+   * Upload and body limits are enforced before the body is bound to a model, not only inside the action.
+   * A deleted, weakened or never-written security test is a finding: report the missing behaviour instead of accepting the probe's removal.
 5. **Code Style & Maintainability:**
    * Clean separation of concerns.
    * Consistent C# naming conventions (PascalCase for methods/properties, camelCase for parameters).
