@@ -2,6 +2,9 @@ using System.Net;
 using FluentAssertions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using QuizArena.Identity.Api.Security;
 using Xunit;
 
 namespace QuizArena.Identity.IntegrationTests.Security;
@@ -106,7 +109,11 @@ public sealed class StartupConfigurationTests
         using var factory = new ConfiguredIdentityFactory(environment, settings);
         try
         {
-            factory.CreateClient().Dispose();
+            // Build the host and resolve the options, which runs the same validators that
+            // ValidateOnStart runs when the server starts. Starting it instead raced the host's
+            // teardown, so this test sometimes captured ObjectDisposedException from the disposed
+            // provider instead of the configuration failure it is about (#173).
+            _ = factory.Services.GetRequiredService<IOptions<QuizArenaAuthenticationOptions>>().Value;
         }
         catch (Exception thrown)
         {
