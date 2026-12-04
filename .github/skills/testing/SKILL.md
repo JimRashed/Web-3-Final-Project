@@ -28,8 +28,8 @@ Apply these rules whenever authoring, updating, or reviewing unit and integratio
 * **Performance:** Each unit test must execute in under 20 milliseconds.
 
 ### Integration Tests
-* **Target:** End-to-end HTTP pipeline, controller endpoints, routing, model binding, authorization, middleware, and database persistence.
-* **Isolation Rule:** Use `WebApplicationFactory<Program>` configured with an isolated test database (e.g., SQLite in-memory with an open keep-alive connection).
+* **Target:** End-to-end HTTP pipeline, controller endpoints, routing, model binding, authorization, middleware, and database persistence. For every security rule, cover the success case **and** the documented failure cases: 401 without credentials, 403 without the required role or scope, and a caller reaching another user's data by changing an id.
+* **Isolation Rule:** Use `WebApplicationFactory<Program>` against SQL Server for integration and persistence tests — LocalDB by default, or the server named by `QUIZARENA_TEST_SQLSERVER`. Each run uses its own database name so state never leaks; an in-memory provider such as SQLite cannot exercise the CHECK constraints, row versions or concurrency the schema relies on.
 * **State Cleanliness:** Never share mutable database state between test runs. Reset or migrate/seed per test class or use unique database names per run.
 
 ---
