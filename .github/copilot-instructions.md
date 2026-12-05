@@ -43,7 +43,7 @@
 - **Testing Standard:** Add or update unit tests for any changed business rules. Integration tests should accompany new or modified HTTP endpoints. Ensure tests are deterministic and independent of execution order.
 
 ### Security
-- **Secrets Management:** Never commit raw API keys, production tokens, connection strings, or environment-specific credentials. Local development reads them from the git-ignored `.env` file copied from `.env.example` (SEC-10) and the start scripts export them; CI supplies the same keys as environment variables. No project defines a `UserSecretsId`.
+- **Secrets Management:** Never commit raw API keys, production tokens, connection strings, or environment-specific credentials. Local development reads them from the git-ignored `.env` file copied from `.env.example` (SEC-10) and the start scripts export them; CI supplies the same keys as environment variables. The local Aspire AppHost uses its own user-secrets store for orchestration parameters. The six standalone APIs use the existing environment-based configuration.
 - **Access Control:** Do not bypass, disable, or comment out `[Authorize]` attributes, policy handlers, or role requirements to fix failing endpoints or tests.
 - **Input & Persistence:**
   - Parameterize all database queries (standard EF Core LINQ avoids SQL injection; avoid raw interpolated strings in `FromSqlRaw`).

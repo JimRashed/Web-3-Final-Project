@@ -178,17 +178,19 @@ public sealed class ServiceBoundaryTests
             }
         }
 
+        var serviceDefaults = Path.Combine(root, "src", "QuizArena.ServiceDefaults", "QuizArena.ServiceDefaults.csproj");
         var expected = layer switch
         {
             "Domain" => Array.Empty<string>(),
             "Data" => [ProjectPath(root, service, "Domain")],
-            "Api" => [ProjectPath(root, service, "Domain"), ProjectPath(root, service, "Data")],
+            "Api" => [ProjectPath(root, service, "Domain"), ProjectPath(root, service, "Data"), serviceDefaults],
             _ => throw new ArgumentOutOfRangeException(nameof(layer))
         };
         var actual = ProjectReferences(project, path).ToArray();
         foreach (var reference in actual)
         {
-            if (!reference.Contains($"QuizArena.{service}.", StringComparison.OrdinalIgnoreCase))
+            if (!(layer == "Api" && string.Equals(reference, serviceDefaults, StringComparison.OrdinalIgnoreCase)) &&
+                !reference.Contains($"QuizArena.{service}.", StringComparison.OrdinalIgnoreCase))
             {
                 errors.Add($"{path}: cross-service or legacy project reference {reference}");
             }

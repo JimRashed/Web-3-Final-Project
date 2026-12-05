@@ -12,6 +12,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\QuizArena.ServiceDefaults\QuizArena.ServiceDefaults.csproj" />
     <ProjectReference Include="..\QuizArena.Gameplay.Domain\QuizArena.Gameplay.Domain.csproj" />
     <ProjectReference Include="..\QuizArena.Gameplay.Data\QuizArena.Gameplay.Data.csproj" />
   </ItemGroup>
