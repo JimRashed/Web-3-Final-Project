@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using QuizArena.Gameplay.Data.Context;
+using QuizArena.ServiceDefaults;
 using QuizArena.Gameplay.Api.Errors;
 using QuizArena.Gameplay.Api.Security;
 using QuizArena.Gameplay.Api.Services;
@@ -14,6 +17,7 @@ public sealed class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        builder.AddServiceDefaults();
         var services = builder.Services;
         var configuration = builder.Configuration;
 
@@ -67,12 +71,19 @@ public sealed class Program
 
         app.MapGet("/health", () => Results.Ok(new { status = "ok" }))
             .AllowAnonymous();
+        app.MapDefaultEndpoints();
         app.MapControllers();
 
         if (args is ["--redrive", var rawDeliveryId])
         {
             await RedriveAsync(app, rawDeliveryId);
             return;
+        }
+
+        if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+        {
+            await using var scope = app.Services.CreateAsyncScope();
+            await scope.ServiceProvider.GetRequiredService<GameplayDbContext>().Database.MigrateAsync();
         }
 
         await app.RunAsync();

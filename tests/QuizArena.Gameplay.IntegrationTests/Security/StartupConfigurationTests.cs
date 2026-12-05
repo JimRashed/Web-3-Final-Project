@@ -36,6 +36,22 @@ public sealed class StartupConfigurationTests
     }
 
     [Fact]
+    public async Task Startup_WithAspireServiceUrls_ServesHealth()
+    {
+        var settings = ValidProduction();
+        settings["ServiceUrls:Lobby"] = "https+http://lobby";
+        settings["ServiceUrls:QuestionBank"] = "https+http://questionbank";
+        settings["ServiceUrls:Statistics"] = "https+http://statistics";
+        settings["ServiceUrls:Notification"] = "https+http://notification";
+        using var factory = new ConfiguredGameplayFactory("Development", settings);
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/alive");
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
     public async Task Startup_DevelopmentWithoutMachineSecret_StillStarts()
     {
         // Arrange
