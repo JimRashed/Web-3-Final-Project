@@ -4,7 +4,7 @@
 
 ## Build locally
 
-Run from the directory containing `QuizArena.sln` with PowerShell 7.4 or later, the .NET 10 SDK, Git, and Docker running in Linux container mode.
+Run from the directory containing `QuizArena.sln` with Windows PowerShell 5.1 or PowerShell 7, the .NET 10 SDK, Git, and Docker running in Linux container mode.
 
 ```powershell
 ./scripts/build-service-images.ps1
