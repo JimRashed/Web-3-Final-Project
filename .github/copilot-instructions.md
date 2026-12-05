@@ -14,7 +14,7 @@
   - `.Data/`: EF Core `DbContext`, entity type configurations, migrations, external service adapters, and repository implementations.
 - `tests/`
   - `.UnitTests/`: Fast, isolated tests for domain entities, business logic, and service layers (mocking external dependencies).
-  - `.IntegrationTests/`: End-to-end endpoint tests (`WebApplicationFactory`) and database persistence tests (e.g., Testcontainers or in-memory SQLite).
+  - `.IntegrationTests/`: End-to-end endpoint tests (`WebApplicationFactory`) and database persistence tests against SQL Server — LocalDB by default, or the server named by `QUIZARENA_TEST_SQLSERVER`. These tests exercise the real schema, CHECK constraints and concurrency, so never swap in an in-memory provider such as SQLite.
 - `docs/`: Setup instructions, architectural decision records (ADRs), and database schema diagrams.
 - `.github/workflows/`: CI pipeline configurations for build, test, and lint validation.
 
@@ -43,7 +43,7 @@
 - **Testing Standard:** Add or update unit tests for any changed business rules. Integration tests should accompany new or modified HTTP endpoints. Ensure tests are deterministic and independent of execution order.
 
 ### Security
-- **Secrets Management:** Never commit raw API keys, production tokens, connection strings, or environment-specific credentials. Use `dotnet user-secrets` for local development and environment variables or Azure Key Vault/GitHub Secrets in CI/CD.
+- **Secrets Management:** Never commit raw API keys, production tokens, connection strings, or environment-specific credentials. Local development reads them from the git-ignored `.env` file copied from `.env.example` (SEC-10) and the start scripts export them; CI supplies the same keys as environment variables. No project defines a `UserSecretsId`.
 - **Access Control:** Do not bypass, disable, or comment out `[Authorize]` attributes, policy handlers, or role requirements to fix failing endpoints or tests.
 - **Input & Persistence:**
   - Parameterize all database queries (standard EF Core LINQ avoids SQL injection; avoid raw interpolated strings in `FromSqlRaw`).
