@@ -31,4 +31,15 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Qu
         body.RootElement.GetProperty("status").GetString().Should().Be("ok");
         response.Content.Headers.ContentType?.MediaType.Should().Be("application/json");
     }
+
+    [Fact]
+    public async Task GetAliveAsync_WithoutAuthenticationOrDependencies_ReturnsHealthy()
+    {
+        using var client = _factory.CreateClient();
+
+        using var response = await client.GetAsync("/alive");
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await response.Content.ReadAsStringAsync()).Should().Be("Healthy");
+    }
 }

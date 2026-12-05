@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using QuizArena.Lobby.Data.Context;
+using QuizArena.ServiceDefaults;
 using Microsoft.AspNetCore.Mvc;
 using QuizArena.Lobby.Api.Errors;
 using QuizArena.Lobby.Api.Security;
@@ -7,9 +10,10 @@ namespace QuizArena.Lobby.Api;
 
 public sealed class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        builder.AddServiceDefaults();
         builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = LobbyProblems.Customize);
         builder.Services.AddExceptionHandler<LobbyExceptionHandler>();
         builder.Services.AddControllers();
@@ -26,8 +30,15 @@ public sealed class Program
 
         app.MapGet("/health", () => Results.Ok(new { status = "ok" }))
             .AllowAnonymous();
+        app.MapDefaultEndpoints();
         app.MapControllers();
 
-        app.Run();
+        if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+        {
+            await using var scope = app.Services.CreateAsyncScope();
+            await scope.ServiceProvider.GetRequiredService<LobbyDbContext>().Database.MigrateAsync();
+        }
+
+        await app.RunAsync();
     }
 }
