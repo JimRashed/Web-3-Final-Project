@@ -44,6 +44,8 @@ The AppHost creates persistent local SQL Server and Keycloak data volumes. It us
 
 To check standalone execution, stop the AppHost and run `dotnet run --project src/QuizArena.Identity.Api`. Check http://localhost:5101/health and http://localhost:5101/alive. Use the standalone setup below for database-backed features.
 
+The full guide is in [docs/milestone5/apphost.md](docs/milestone5/apphost.md). It covers the resource list, data volumes, stopping and cleanup, troubleshooting, and the recorded standalone proof.
+
 ## Run locally without Aspire
 
 Prerequisites: .NET 10 SDK, SQL Server LocalDB (or set `QUIZARENA_TEST_SQLSERVER`), Docker Desktop, and Node 22+.
