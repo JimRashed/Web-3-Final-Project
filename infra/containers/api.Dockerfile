@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+
+WORKDIR /app
+COPY . .
+
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+USER $APP_UID
+
+ARG API_DLL
+ENV QUIZARENA_API_DLL=$API_DLL
+ENTRYPOINT ["/bin/sh", "-c", "exec dotnet \"$QUIZARENA_API_DLL\""]
