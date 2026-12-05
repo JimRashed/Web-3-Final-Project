@@ -618,6 +618,15 @@
               }
             }
           },
+          "408": {
+            "description": "The client stopped sending the picture body before its declared length, or sent it slower than the minimum data rate. Nothing was written; send the picture again.",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" },
+                "example": {"type":"https://example.invalid/problems/408","title":"Request body could not be read","status":408,"detail":"The upload was cut off or arrived too slowly. Send the picture again.","traceId":"example-trace"}
+              }
+            }
+          },
           "409": {
             "description": "A concurrent request committed first (rowversion check or first-upload primary-key insert race lost); the first committer wins, retry. Sequential requests each replace the picture",
             "content": {
