@@ -16,6 +16,7 @@ internal static class AzureDeployment
         var registryName = settings["RegistryName"] ?? "QuizArenaRegistry";
         var registryGroup = settings["RegistryResourceGroup"] ?? "quizarena";
         var registryServer = settings["RegistryLoginServer"] ?? "quizarenaregistry.azurecr.io";
+        // Default to the verified demo images. Set QuizArenaAzure__ApiImageTag for a new image set.
         var imageTag = settings["ApiImageTag"] ?? "8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8";
         var keycloakUrl = settings["KeycloakUrl"];
         if (!Uri.TryCreate(keycloakUrl, UriKind.Absolute, out var keycloak) ||

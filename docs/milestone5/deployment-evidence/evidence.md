@@ -1,14 +1,14 @@
 ## Milestone 5 evidence checklist
 
-Replace the angle-bracket placeholders with actual results or links to evidence. Note any failed or pending check. Record secret names or references only and redact credentials, tokens, and connection strings from pasted output.
+Deployment and verification results for Milestone 5.
 
 ### #192 · Publish the six API images to ACR
 
 - [x] Verified the Basic registry `QuizArenaRegistry`, login server `quizarenaregistry.azurecr.io`, resource group `quizarena`, and region `Canada Central` in Azure.
 - [x] Source commit `8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8`. ACR recorded the six tags on December 5, 2026 from 6:45:07 to 6:45:33 p.m. EST (23:45:07 to 23:45:33 UTC).
-- [x] Queried all six tags in ACR. Every digest matched the [saved push output](deployment%20command%20raw%20output.txt).
+- [x] Queried all six tags in ACR. Every digest matched the [saved push output](acr-push-output.txt).
 - [x] Inspected the six matching local images under their registry tags. Each had the expected OCI revision label and only the base `appsettings.json` in `/app`, with no populated connection strings or machine-client secret and no `.env*` or `secrets.json` files under `/app`.
-- [x] The [PowerShell transcript](deployment%20command%20raw%20output.txt) records the build script invocation, tag and push commands, and digest lookups. The follow-up verification command is below.
+- [x] The [PowerShell transcript](acr-push-output.txt) records the build script invocation, tag and push commands, and digest lookups. The follow-up verification command is below.
 
 | Service | Full registry image reference | ACR digest |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ All six API database migrations were applied and independently verified by match
 - [x] The two-player browser journey passed 11 of 11 checks. The host created a lobby, the guest joined, and the host started the match. The guest opened it from the Notification event. Both answered all five rounds, saw consistent results, and found the match in Statistics history. No HTTP 5xx responses occurred during the run. Match ID `8e9ce5ec-82aa-4d26-92d9-72981815858c`.
 - [x] Anonymous profile request through the public frontend. Expected HTTP 401 because the profile requires a user token. Observed HTTP 401 from `/services/identity/api/users/me`.
 - [x] Credentials are in Container App secrets. Each API uses `connectionstrings--defaultconnection`; Gameplay also uses `authentication--machineclientsecret`. Keycloak uses `database-password`, `bootstrap-password`, and `gameplay-client-secret`.
-- [ ] Demo resources are still running. After the demo, delete the dedicated `quizarena` resource group with `az group delete --name quizarena --yes` if the registry and its other resources can also be removed. Record the cleanup date or instructor-approved retention.
+- [ ] Demo resources are still running. Track cleanup and record the date or instructor-approved retention in [#194](https://github.com/JimRashed/Web-3-Final-Project/issues/194).
 
 | Resource                    | HTTPS URL or internal hostname | Ingress                         | Azure health or check result |
 | --------------------------- | ------------------------------ | ------------------------------- | ---------------------------- |

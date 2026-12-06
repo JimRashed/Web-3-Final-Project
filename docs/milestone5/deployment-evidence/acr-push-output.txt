@@ -3,7 +3,7 @@ Restore complete (0.5s)
   QuizArena.Identity.Domain net10.0 succeeded (0.2s) → src\QuizArena.Identity.Domain\bin\Release\net10.0\QuizArena.Identity.Domain.dll
   QuizArena.ServiceDefaults net10.0 succeeded (0.2s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
   QuizArena.Identity.Data net10.0 succeeded (0.5s) → src\QuizArena.Identity.Data\bin\Release\net10.0\QuizArena.Identity.Data.dll
-  QuizArena.Identity.Api net10.0 linux-x64 succeeded (0.5s) → C:\Users\kilda\AppData\Local\Temp\quizarena-images-[redacted identifier]\QuizArena.Identity.Api\
+  QuizArena.Identity.Api net10.0 linux-x64 succeeded (0.5s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Identity.Api\
 
 Build succeeded in 2.2s
 [+] Building 2.1s (8/8) FINISHED                                                                   docker:desktop-linux
@@ -30,7 +30,7 @@ Restore complete (0.5s)
   QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
   QuizArena.Statistics.Domain net10.0 succeeded (0.2s) → src\QuizArena.Statistics.Domain\bin\Release\net10.0\QuizArena.Statistics.Domain.dll
   QuizArena.Statistics.Data net10.0 succeeded (0.4s) → src\QuizArena.Statistics.Data\bin\Release\net10.0\QuizArena.Statistics.Data.dll
-  QuizArena.Statistics.Api net10.0 linux-x64 succeeded (0.6s) → C:\Users\kilda\AppData\Local\Temp\quizarena-images-[redacted identifier]\QuizArena.Statistics.Api\
+  QuizArena.Statistics.Api net10.0 linux-x64 succeeded (0.6s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Statistics.Api\
 
 Build succeeded in 2.2s
 [+] Building 2.0s (8/8) FINISHED                                                                   docker:desktop-linux
@@ -57,7 +57,7 @@ Restore complete (0.5s)
   QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
   QuizArena.QuestionBank.Domain net10.0 succeeded (0.2s) → src\QuizArena.QuestionBank.Domain\bin\Release\net10.0\QuizArena.QuestionBank.Domain.dll
   QuizArena.QuestionBank.Data net10.0 succeeded (0.4s) → src\QuizArena.QuestionBank.Data\bin\Release\net10.0\QuizArena.QuestionBank.Data.dll
-  QuizArena.QuestionBank.Api net10.0 linux-x64 succeeded (0.4s) → C:\Users\kilda\AppData\Local\Temp\quizarena-images-[redacted identifier]\QuizArena.QuestionBank.Api\
+  QuizArena.QuestionBank.Api net10.0 linux-x64 succeeded (0.4s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.QuestionBank.Api\
 
 Build succeeded in 2.0s
 [+] Building 2.0s (8/8) FINISHED                                                                   docker:desktop-linux
@@ -84,7 +84,7 @@ Restore complete (0.5s)
   QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
   QuizArena.Lobby.Domain net10.0 succeeded (0.3s) → src\QuizArena.Lobby.Domain\bin\Release\net10.0\QuizArena.Lobby.Domain.dll
   QuizArena.Lobby.Data net10.0 succeeded (0.4s) → src\QuizArena.Lobby.Data\bin\Release\net10.0\QuizArena.Lobby.Data.dll
-  QuizArena.Lobby.Api net10.0 linux-x64 succeeded (0.4s) → C:\Users\kilda\AppData\Local\Temp\quizarena-images-[redacted identifier]\QuizArena.Lobby.Api\
+  QuizArena.Lobby.Api net10.0 linux-x64 succeeded (0.4s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Lobby.Api\
 
 Build succeeded in 2.2s
 [+] Building 2.1s (8/8) FINISHED                                                                   docker:desktop-linux
@@ -111,7 +111,7 @@ Restore complete (0.5s)
   QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
   QuizArena.Gameplay.Domain net10.0 succeeded (0.2s) → src\QuizArena.Gameplay.Domain\bin\Release\net10.0\QuizArena.Gameplay.Domain.dll
   QuizArena.Gameplay.Data net10.0 succeeded (0.4s) → src\QuizArena.Gameplay.Data\bin\Release\net10.0\QuizArena.Gameplay.Data.dll
-  QuizArena.Gameplay.Api net10.0 linux-x64 succeeded (0.5s) → C:\Users\kilda\AppData\Local\Temp\quizarena-images-[redacted identifier]\QuizArena.Gameplay.Api\
+  QuizArena.Gameplay.Api net10.0 linux-x64 succeeded (0.5s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Gameplay.Api\
 
 Build succeeded in 2.3s
 [+] Building 2.0s (8/8) FINISHED                                                                   docker:desktop-linux
@@ -138,7 +138,7 @@ Restore complete (0.6s)
   QuizArena.ServiceDefaults net10.0 succeeded (0.2s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
   QuizArena.Notification.Domain net10.0 succeeded (0.2s) → src\QuizArena.Notification.Domain\bin\Release\net10.0\QuizArena.Notification.Domain.dll
   QuizArena.Notification.Data net10.0 succeeded (0.4s) → src\QuizArena.Notification.Data\bin\Release\net10.0\QuizArena.Notification.Data.dll
-  QuizArena.Notification.Api net10.0 linux-x64 succeeded (0.4s) → C:\Users\kilda\AppData\Local\Temp\quizarena-images-[redacted identifier]\QuizArena.Notification.Api\
+  QuizArena.Notification.Api net10.0 linux-x64 succeeded (0.4s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Notification.Api\
 
 Build succeeded in 2.2s
 [+] Building 1.9s (8/8) FINISHED                                                                   docker:desktop-linux
