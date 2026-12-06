@@ -15,8 +15,11 @@ function publicUrl(value: string, name: string): string {
 }
 
 export function readConfig(env: Record<string, string | undefined>): ClientConfig {
+  const azureHosted = env.VITE_AZURE_HOSTED === 'true';
   const api = Object.fromEntries(serviceNames.map((name, index) => [name,
-    publicUrl(env[`VITE_${name.toUpperCase()}_API_URL`] ?? `http://localhost:${5101 + index}`, name),
+    publicUrl(azureHosted
+      ? `${window.location.origin}/services/${name}`
+      : env[`VITE_${name.toUpperCase()}_API_URL`] ?? `http://localhost:${5101 + index}`, name),
   ])) as Record<ServiceName, string>;
   const realm = env.VITE_OIDC_REALM ?? 'quizarena';
   const clientId = env.VITE_OIDC_CLIENT_ID ?? 'quizarena-client';

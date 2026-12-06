@@ -1,0 +1,261 @@
+PS <repo> .\scripts\build-service-images.ps1
+Restore complete (0.5s)
+  QuizArena.Identity.Domain net10.0 succeeded (0.2s) → src\QuizArena.Identity.Domain\bin\Release\net10.0\QuizArena.Identity.Domain.dll
+  QuizArena.ServiceDefaults net10.0 succeeded (0.2s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
+  QuizArena.Identity.Data net10.0 succeeded (0.5s) → src\QuizArena.Identity.Data\bin\Release\net10.0\QuizArena.Identity.Data.dll
+  QuizArena.Identity.Api net10.0 linux-x64 succeeded (0.5s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Identity.Api\
+
+Build succeeded in 2.2s
+[+] Building 2.1s (8/8) FINISHED                                                                   docker:desktop-linux
+ => [internal] load build definition from api.Dockerfile                                                           0.0s
+ => => transferring dockerfile: 289B                                                                               0.0s
+ => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0                                              0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => => resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => [internal] load build context                                                                                  0.2s
+ => => transferring context: 363.80kB                                                                              0.2s
+ => CACHED [2/3] WORKDIR /app                                                                                      0.0s
+ => [3/3] COPY . .                                                                                                 0.1s
+ => exporting to image                                                                                             1.6s
+ => => exporting layers                                                                                            1.4s
+ => => exporting manifest sha256:fe043d8424b4e51bec84c136e8bf4b257161b7175f78055c02ea9b98d13d4173                  0.0s
+ => => exporting config sha256:6c9efdb4aad62798f21ceec998dd9120692ed2fb513625cc9bcfdbecab965843                    0.0s
+ => => exporting attestation manifest sha256:ba26e342658b9c88b4fb3b56e44e6e69969e099bb51b5fa5964b4ecdce1f5f5f      0.0s
+ => => exporting manifest list sha256:0b7ba2fdd0f986036054c4436018f9465153b7e336136cfb72e14a0a37f094ed             0.0s
+ => => naming to docker.io/quizarena/identity:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                             0.0s
+ => => unpacking to docker.io/quizarena/identity:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                          0.2s
+Restore complete (0.5s)
+  QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
+  QuizArena.Statistics.Domain net10.0 succeeded (0.2s) → src\QuizArena.Statistics.Domain\bin\Release\net10.0\QuizArena.Statistics.Domain.dll
+  QuizArena.Statistics.Data net10.0 succeeded (0.4s) → src\QuizArena.Statistics.Data\bin\Release\net10.0\QuizArena.Statistics.Data.dll
+  QuizArena.Statistics.Api net10.0 linux-x64 succeeded (0.6s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Statistics.Api\
+
+Build succeeded in 2.2s
+[+] Building 2.0s (8/8) FINISHED                                                                   docker:desktop-linux
+ => [internal] load build definition from api.Dockerfile                                                           0.0s
+ => => transferring dockerfile: 289B                                                                               0.0s
+ => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0                                              0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => => resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 329.60kB                                                                              0.1s
+ => CACHED [2/3] WORKDIR /app                                                                                      0.0s
+ => [3/3] COPY . .                                                                                                 0.1s
+ => exporting to image                                                                                             1.6s
+ => => exporting layers                                                                                            1.4s
+ => => exporting manifest sha256:0422b5d205545bcf3f75715643a9a0f706bf8462828e63123dcd732af335f002                  0.0s
+ => => exporting config sha256:c600c6bc3eedd2aacaa950dae5d25b88dc44e1acc0429e191176eb452f64385f                    0.0s
+ => => exporting attestation manifest sha256:e273cd2985a1f1a5bf27a503111151c3c9a8bb212d5895d6e263328f1711d0a9      0.0s
+ => => exporting manifest list sha256:a28f274af09020cb57d55a7c4d8b0c72ecee10e4822c281aa143b795322c2211             0.0s
+ => => naming to docker.io/quizarena/statistics:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                           0.0s
+ => => unpacking to docker.io/quizarena/statistics:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                        0.2s
+Restore complete (0.5s)
+  QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
+  QuizArena.QuestionBank.Domain net10.0 succeeded (0.2s) → src\QuizArena.QuestionBank.Domain\bin\Release\net10.0\QuizArena.QuestionBank.Domain.dll
+  QuizArena.QuestionBank.Data net10.0 succeeded (0.4s) → src\QuizArena.QuestionBank.Data\bin\Release\net10.0\QuizArena.QuestionBank.Data.dll
+  QuizArena.QuestionBank.Api net10.0 linux-x64 succeeded (0.4s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.QuestionBank.Api\
+
+Build succeeded in 2.0s
+[+] Building 2.0s (8/8) FINISHED                                                                   docker:desktop-linux
+ => [internal] load build definition from api.Dockerfile                                                           0.0s
+ => => transferring dockerfile: 289B                                                                               0.0s
+ => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0                                              0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => => resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => [internal] load build context                                                                                  0.2s
+ => => transferring context: 289.32kB                                                                              0.2s
+ => CACHED [2/3] WORKDIR /app                                                                                      0.0s
+ => [3/3] COPY . .                                                                                                 0.1s
+ => exporting to image                                                                                             1.6s
+ => => exporting layers                                                                                            1.3s
+ => => exporting manifest sha256:7bb5815f3d247215bb3af2d4986ba3bfbf7353109ff20879941e6580dcae33d6                  0.0s
+ => => exporting config sha256:c0e0c0f4ec69de2920aed572ee9aa03b70534951858f3b1e5a0750c4e68014fc                    0.0s
+ => => exporting attestation manifest sha256:2d405382a4d2ec4af5fb91ea661184bef59c3f28437b34f39213daa34885923d      0.0s
+ => => exporting manifest list sha256:b9372ec2844ad35c7ef87ae64d4f84856ed62a75fec288bece93564787a2ee00             0.0s
+ => => naming to docker.io/quizarena/questionbank:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                         0.0s
+ => => unpacking to docker.io/quizarena/questionbank:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                      0.2s
+Restore complete (0.5s)
+  QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
+  QuizArena.Lobby.Domain net10.0 succeeded (0.3s) → src\QuizArena.Lobby.Domain\bin\Release\net10.0\QuizArena.Lobby.Domain.dll
+  QuizArena.Lobby.Data net10.0 succeeded (0.4s) → src\QuizArena.Lobby.Data\bin\Release\net10.0\QuizArena.Lobby.Data.dll
+  QuizArena.Lobby.Api net10.0 linux-x64 succeeded (0.4s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Lobby.Api\
+
+Build succeeded in 2.2s
+[+] Building 2.1s (8/8) FINISHED                                                                   docker:desktop-linux
+ => [internal] load build definition from api.Dockerfile                                                           0.0s
+ => => transferring dockerfile: 289B                                                                               0.0s
+ => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0                                              0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => => resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 296.65kB                                                                              0.1s
+ => CACHED [2/3] WORKDIR /app                                                                                      0.0s
+ => [3/3] COPY . .                                                                                                 0.1s
+ => exporting to image                                                                                             1.7s
+ => => exporting layers                                                                                            1.4s
+ => => exporting manifest sha256:73825dc6d6dcd9d1e7f7e5e6cb56ca79d38ac73276d643a365b589fe7ab37323                  0.0s
+ => => exporting config sha256:2761fca7e39d4d671369eafa7017475b79160e959962eff732999e583a8e9c5a                    0.0s
+ => => exporting attestation manifest sha256:700c997e9a1e359c96d9cc9b73a78285bdcf324dc1f387c2c717592c311574c3      0.0s
+ => => exporting manifest list sha256:430c1bd34db373c64a6b8bc8fc5bee679b044e6fa69a34a7f39664c3130ae801             0.0s
+ => => naming to docker.io/quizarena/lobby:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                                0.0s
+ => => unpacking to docker.io/quizarena/lobby:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                             0.2s
+Restore complete (0.5s)
+  QuizArena.ServiceDefaults net10.0 succeeded (0.1s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
+  QuizArena.Gameplay.Domain net10.0 succeeded (0.2s) → src\QuizArena.Gameplay.Domain\bin\Release\net10.0\QuizArena.Gameplay.Domain.dll
+  QuizArena.Gameplay.Data net10.0 succeeded (0.4s) → src\QuizArena.Gameplay.Data\bin\Release\net10.0\QuizArena.Gameplay.Data.dll
+  QuizArena.Gameplay.Api net10.0 linux-x64 succeeded (0.5s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Gameplay.Api\
+
+Build succeeded in 2.3s
+[+] Building 2.0s (8/8) FINISHED                                                                   docker:desktop-linux
+ => [internal] load build definition from api.Dockerfile                                                           0.0s
+ => => transferring dockerfile: 289B                                                                               0.0s
+ => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0                                              0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => => resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => [internal] load build context                                                                                  0.2s
+ => => transferring context: 409.62kB                                                                              0.2s
+ => CACHED [2/3] WORKDIR /app                                                                                      0.0s
+ => [3/3] COPY . .                                                                                                 0.1s
+ => exporting to image                                                                                             1.6s
+ => => exporting layers                                                                                            1.4s
+ => => exporting manifest sha256:0a734e1f96e74bc2023dc859cb85b75007a9fba45b8363e281fc8a6b1fc952f4                  0.0s
+ => => exporting config sha256:162772da04d0d255a66bd1b4c7e161b40e8ede0e321a0b9d804d1247805c3e59                    0.0s
+ => => exporting attestation manifest sha256:816e470709f44e97b5b2c809a5c46d0dba2833eba676dfd739d73f60ea375c8f      0.0s
+ => => exporting manifest list sha256:14fc2a7986085738dd6a259d47a542f141a9bf475a62c121374c9458e7beb28f             0.0s
+ => => naming to docker.io/quizarena/gameplay:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                             0.0s
+ => => unpacking to docker.io/quizarena/gameplay:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                          0.2s
+Restore complete (0.6s)
+  QuizArena.ServiceDefaults net10.0 succeeded (0.2s) → src\QuizArena.ServiceDefaults\bin\Release\net10.0\QuizArena.ServiceDefaults.dll
+  QuizArena.Notification.Domain net10.0 succeeded (0.2s) → src\QuizArena.Notification.Domain\bin\Release\net10.0\QuizArena.Notification.Domain.dll
+  QuizArena.Notification.Data net10.0 succeeded (0.4s) → src\QuizArena.Notification.Data\bin\Release\net10.0\QuizArena.Notification.Data.dll
+  QuizArena.Notification.Api net10.0 linux-x64 succeeded (0.4s) → <temp>\quizarena-images-[redacted identifier]\QuizArena.Notification.Api\
+
+Build succeeded in 2.2s
+[+] Building 1.9s (8/8) FINISHED                                                                   docker:desktop-linux
+ => [internal] load build definition from api.Dockerfile                                                           0.0s
+ => => transferring dockerfile: 289B                                                                               0.0s
+ => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0                                              0.1s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => => resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a2  0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 289.23kB                                                                              0.1s
+ => CACHED [2/3] WORKDIR /app                                                                                      0.0s
+ => [3/3] COPY . .                                                                                                 0.1s
+ => exporting to image                                                                                             1.6s
+ => => exporting layers                                                                                            1.3s
+ => => exporting manifest sha256:a51c15c3cf5e649fe1c31331a2686e2c5ee106148e6eb87d22c19b043807d14d                  0.0s
+ => => exporting config sha256:e71879f99cf4b826571c2360f05db4bf7f58e945d28cffef603e530a9b291a08                    0.0s
+ => => exporting attestation manifest sha256:933cff66b813a7a4bac7cb8992fd2d93068207517cc728e06f518d209b916a3e      0.0s
+ => => exporting manifest list sha256:ff86951ff07fd972ecc18f67e114274687a9bcd4a7f9c77d56c7dc3156dcac6e             0.0s
+ => => naming to docker.io/quizarena/notification:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                         0.0s
+ => => unpacking to docker.io/quizarena/notification:8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8                      0.2s
+PS <repo> $registry = "QuizArenaRegistry"
+PS <repo> az acr login --name $registry
+Uppercase characters are detected in the registry name. When using its server url in docker commands, to avoid authentication errors, use all lowercase.
+Login Succeeded
+PS <repo> if ($LASTEXITCODE -ne 0) { throw 'ACR login failed.' }
+PS <repo> $loginServer = az acr show --name $registry --query loginServer --output tsv
+PS <repo> if ($LASTEXITCODE -ne 0 -or !$loginServer) { throw 'Could not resolve the ACR login server.' }
+PS <repo> $revision = git rev-parse HEAD
+PS <repo> if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the Git revision.' }
+PS <repo> $services = 'identity', 'statistics', 'questionbank', 'lobby', 'gameplay', 'notification'
+PS <repo> foreach ($service in $services) {
+>>     $localImage = "quizarena/${service}:$revision"
+>>     $remoteImage = "$loginServer/$localImage"
+>>     docker tag $localImage $remoteImage
+>>     if ($LASTEXITCODE -ne 0) { throw "Could not tag $localImage." }
+>>     docker push $remoteImage
+>>     if ($LASTEXITCODE -ne 0) { throw "Could not push $remoteImage." }
+>>     az acr repository show --name $registry --image $localImage --query digest --output tsv
+>>     if ($LASTEXITCODE -ne 0) { throw "Could not verify $remoteImage." }
+>> }
+The push refers to repository [quizarenaregistry.azurecr.io/quizarena/identity]
+7f1e577c952a: Pushed
+d201034a54c9: Pushed
+44136fa355b3: Pushed
+4f8df5c99b94: Pushed
+7e1537ca5a26: Pushed
+5e3ee7264013: Pushed
+3e2e7f3bc669: Pushed
+0906baaf687a: Pushed
+7980448dece1: Pushed
+20c633c6f144: Pushed
+8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8: digest: sha256:0b7ba2fdd0f986036054c4436018f9465153b7e336136cfb72e14a0a37f094ed size: 856
+sha256:0b7ba2fdd0f986036054c4436018f9465153b7e336136cfb72e14a0a37f094ed
+The push refers to repository [quizarenaregistry.azurecr.io/quizarena/statistics]
+4f8df5c99b94: Mounted from quizarena/identity
+44136fa355b3: Mounted from quizarena/identity
+28c0d73ca2d7: Pushed
+d201034a54c9: Mounted from quizarena/identity
+7e1537ca5a26: Mounted from quizarena/identity
+5e3ee7264013: Mounted from quizarena/identity
+0906baaf687a: Mounted from quizarena/identity
+7980448dece1: Mounted from quizarena/identity
+02d21cd44cfc: Pushed
+3e2e7f3bc669: Mounted from quizarena/identity
+8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8: digest: sha256:a28f274af09020cb57d55a7c4d8b0c72ecee10e4822c281aa143b795322c2211 size: 856
+sha256:a28f274af09020cb57d55a7c4d8b0c72ecee10e4822c281aa143b795322c2211
+The push refers to repository [quizarenaregistry.azurecr.io/quizarena/questionbank]
+4f8df5c99b94: Mounted from quizarena/statistics
+78d78ef66011: Pushed
+44136fa355b3: Mounted from quizarena/statistics
+d201034a54c9: Mounted from quizarena/statistics
+7e1537ca5a26: Mounted from quizarena/statistics
+5e3ee7264013: Mounted from quizarena/statistics
+3e2e7f3bc669: Mounted from quizarena/statistics
+0906baaf687a: Mounted from quizarena/statistics
+7980448dece1: Mounted from quizarena/statistics
+295c5ca3b46f: Pushed
+8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8: digest: sha256:b9372ec2844ad35c7ef87ae64d4f84856ed62a75fec288bece93564787a2ee00 size: 856
+sha256:b9372ec2844ad35c7ef87ae64d4f84856ed62a75fec288bece93564787a2ee00
+The push refers to repository [quizarenaregistry.azurecr.io/quizarena/lobby]
+4f8df5c99b94: Mounted from quizarena/statistics
+69d5722c05d7: Pushed
+d201034a54c9: Mounted from quizarena/statistics
+44136fa355b3: Mounted from quizarena/statistics
+7e1537ca5a26: Mounted from quizarena/statistics
+5e3ee7264013: Mounted from quizarena/statistics
+3e2e7f3bc669: Mounted from quizarena/statistics
+0906baaf687a: Mounted from quizarena/statistics
+7980448dece1: Mounted from quizarena/statistics
+281ca7517ccc: Pushed
+8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8: digest: sha256:430c1bd34db373c64a6b8bc8fc5bee679b044e6fa69a34a7f39664c3130ae801 size: 856
+sha256:430c1bd34db373c64a6b8bc8fc5bee679b044e6fa69a34a7f39664c3130ae801
+The push refers to repository [quizarenaregistry.azurecr.io/quizarena/gameplay]
+32df6585bc61: Pushed
+44136fa355b3: Mounted from quizarena/statistics
+d201034a54c9: Mounted from quizarena/statistics
+4f8df5c99b94: Mounted from quizarena/statistics
+5e3ee7264013: Mounted from quizarena/statistics
+3e2e7f3bc669: Mounted from quizarena/statistics
+7e1537ca5a26: Mounted from quizarena/statistics
+0906baaf687a: Mounted from quizarena/statistics
+7980448dece1: Mounted from quizarena/statistics
+a35c54e70d8d: Pushed
+8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8: digest: sha256:14fc2a7986085738dd6a259d47a542f141a9bf475a62c121374c9458e7beb28f size: 856
+sha256:14fc2a7986085738dd6a259d47a542f141a9bf475a62c121374c9458e7beb28f
+The push refers to repository [quizarenaregistry.azurecr.io/quizarena/notification]
+4f8df5c99b94: Mounted from quizarena/statistics
+44136fa355b3: Mounted from quizarena/statistics
+f53a0b99bf0f: Pushed
+d201034a54c9: Mounted from quizarena/statistics
+7e1537ca5a26: Mounted from quizarena/statistics
+5e3ee7264013: Mounted from quizarena/statistics
+3e2e7f3bc669: Mounted from quizarena/statistics
+0906baaf687a: Mounted from quizarena/statistics
+7980448dece1: Mounted from quizarena/statistics
+beaedc0ab54a: Pushed
+8a0683073b5c7660eebbf6c5f7cd03cdc9810cf8: digest: sha256:ff86951ff07fd972ecc18f67e114274687a9bcd4a7f9c77d56c7dc3156dcac6e size: 856
+sha256:ff86951ff07fd972ecc18f67e114274687a9bcd4a7f9c77d56c7dc3156dcac6e
