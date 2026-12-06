@@ -1,0 +1,16 @@
+Successful Aspire deployment output (selected lines)
+December 5, 2026 (Toronto time)
+
+aspire deploy --apphost src/QuizArena.AppHost/QuizArena.AppHost.csproj --non-interactive
+
+19:36:13 (push-client) ✓ Successfully pushed client to quizarenaregistry.azurecr.io/client:aspire-deploy-20261206003604 (2.0s)
+19:36:32 (provision-questionbank-containerapp) ✓ Successfully provisioned questionbank-containerapp (22.3s)
+19:36:32 (provision-notification-containerapp) ✓ Successfully provisioned notification-containerapp (22.5s)
+19:36:48 (provision-lobby-containerapp) ✓ Successfully provisioned lobby-containerapp (38.3s)
+19:36:48 (provision-statistics-containerapp) ✓ Successfully provisioned statistics-containerapp (38.4s)
+19:36:48 (provision-identity-containerapp) ✓ Successfully provisioned identity-containerapp (38.5s)
+19:36:48 (provision-gameplay-containerapp) ✓ Successfully provisioned gameplay-containerapp (38.6s)
+19:36:50 (provision-client-containerapp) ✓ Successfully provisioned client-containerapp (37.1s)
+19:36:50 (print-client-summary) i [INF] Successfully deployed client to https://client.politesky-66889eab.westus3.azurecontainerapps.io
+19:36:50 (print-dashboard-url-aca-env) ✓ Dashboard available at https://aspire-dashboard.ext.politesky-66889eab.westus3.azurecontainerapps.io
+✓ Pipeline succeeded
