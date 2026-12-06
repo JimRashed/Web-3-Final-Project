@@ -1,6 +1,14 @@
 using Aspire.Hosting.Dotnet;
+using QuizArena.AppHost;
 
 var builder = DistributedApplication.CreateBuilder(args);
+
+if (builder.ExecutionContext.IsPublishMode)
+{
+    AzureDeployment.Configure(builder);
+    builder.Build().Run();
+    return;
+}
 
 var keycloakAdminPassword = builder.AddParameter("keycloak-admin-password", secret: true);
 var gameplayClientSecret = builder.AddParameter("gameplay-client-secret", secret: true);
