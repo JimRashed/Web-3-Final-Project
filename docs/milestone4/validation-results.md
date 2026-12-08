@@ -52,7 +52,8 @@ journey run) is recorded in its own column and is not a result for either revisi
 | `npm run journey:api` | **10/10 PASS** (rerun 04:54:18Z). The first run stopped at 3/8: the laptop entered Modern Standby from 03:55:18Z to 04:52:35Z (Kernel-Power events 506/507) during the run, the user tokens expired and later calls returned 401. Environmental, not a product failure |
 | `npm run journey:ui` | **11/11 PASS** (04:52:48Z) |
 | `npm run journey:picture` | **17/17 PASS** (04:53:08Z). Observed statuses were exactly 404 (no picture), 415 (unsupported type), 400 (mismatched magic), 413 (2 MiB + 1) and 401 (unauthenticated); private headers present; version 1 → 2; the third account gets 404 for A's picture and cannot change it; a rejected upload keeps the previous picture |
-| #145 browser check and SEC-09 two-device sign-out | **23/23 PASS** (04:56:35Z). Throwaway Playwright script (not committed), headless Edge, two independent browser contexts signed in as `player-a` (A and B). Details in [#145 manual check](#145-manual-check) and [#147 cross-device journey](#147-cross-device-journey) |
+| #145 browser check and SEC-09 two-device sign-out | **23/23 PASS** (04:56:35Z). Now committed as 
+| #145 browser check and SEC-09 two-device sign-out | **23/23 PASS** (04:56:35Z). The 2026-11-24 run used a throwaway Playwright script; it is now committed as `npm run journey:signout` (`tests/e2e/sign-out-journey.mjs`), headless Edge, two independent browser contexts signed in as `player-a` (A and B). Details in [#145 manual check](#145-manual-check) and [#147 cross-device journey](#147-cross-device-journey) |
 
 **Residual (SEC-09, documented risk).** After A signed out, A's previously issued access token was still
 accepted by the API (HTTP 200) with about 291 s left until it expired. The APIs have no access-token

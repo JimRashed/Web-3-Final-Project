@@ -14,6 +14,15 @@ describe('public configuration', () => {
     const config = readConfig(env);
     serviceNames.forEach((name) => expect(config.api[name]).toBe(`https://${name}.example/v1`));
   });
+  it('uses same-origin service routes for the Azure deployment', () => {
+    const config = readConfig({
+      VITE_AZURE_HOSTED: 'true',
+      VITE_IDENTITY_API_URL: 'https://identity.example',
+    });
+    expect(config.api).toEqual(Object.fromEntries(serviceNames.map(
+      (name) => [name, `${window.location.origin}/services/${name}`],
+    )));
+  });
   it.each(['ftp://host', 'javascript:alert(1)', 'https://user:pass@host', 'https://host/?key=x', 'https://host/#fragment', 'not-a-url'])('rejects unsafe base %s', (url) => {
     expect(() => readConfig({ VITE_IDENTITY_API_URL: url })).toThrow();
   });

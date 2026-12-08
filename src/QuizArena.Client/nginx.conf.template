@@ -1,0 +1,29 @@
+# Forward only the routes used by the browser and the service health checks.
+map $request_uri $qa_upstream {
+    default "";
+    ~^/services/(?<qa_health_service>identity|statistics|questionbank|lobby|gameplay|notification)/health(?:\?.*)?$ http://$qa_health_service.internal.${QUIZARENA_API_SUFFIX}/health;
+    ~^/services/identity(?<qa_identity_path>/api/users/me(?:/picture)?(?:\?.*)?)$ http://identity.internal.${QUIZARENA_API_SUFFIX}$qa_identity_path;
+    ~^/services/statistics(?<qa_statistics_path>/api/(?:players/[^/?]+/(?:matches|stats)|leaderboard)(?:\?.*)?)$ http://statistics.internal.${QUIZARENA_API_SUFFIX}$qa_statistics_path;
+    ~^/services/questionbank(?<qa_questionbank_path>/api/questions/generate(?:\?.*)?)$ http://questionbank.internal.${QUIZARENA_API_SUFFIX}$qa_questionbank_path;
+    ~^/services/lobby(?<qa_lobby_path>/api/lobbies(?:/[^/?]+(?:/(?:join|lock))?)?(?:\?.*)?)$ http://lobby.internal.${QUIZARENA_API_SUFFIX}$qa_lobby_path;
+    ~^/services/gameplay(?<qa_gameplay_path>/matches(?:/[^/?]+(?:/(?:next-question|answers))?)?(?:\?.*)?)$ http://gameplay.internal.${QUIZARENA_API_SUFFIX}$qa_gameplay_path;
+    ~^/services/notification(?<qa_notification_path>/(?:events|users/[^/?]+/preferences)(?:\?.*)?)$ http://notification.internal.${QUIZARENA_API_SUFFIX}$qa_notification_path;
+}
+
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+    index index.html;
+    client_max_body_size 6m;
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+
+    location ^~ /services/ {
+        if ($qa_upstream = "") { return 404; }
+        proxy_pass $qa_upstream;
+        proxy_set_header Host $proxy_host;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

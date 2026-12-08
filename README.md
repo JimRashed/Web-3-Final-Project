@@ -17,7 +17,36 @@ A two-player quiz game built as six independently runnable, layered ASP.NET Core
 | `scripts/` | Start/stop scripts, the legacy data cutover tool and the traceability generator |
 | `tests/e2e` | Live two-player journeys (browser, API, delivery retry) |
 
-## Run locally
+## Run locally with Aspire
+
+Install the .NET 10 SDK, Aspire 17 CLI, Docker, and Node 22.12+. Trust the local development certificate with `dotnet dev-certs https --trust`. Stop any existing QuizArena development stack first so ports 5173 and 8080 are available.
+
+Copy `.env.example` to `.env` and fill in the local values. Set these Aspire AppHost user secrets to the same values as the matching variables in `.env`:
+
+| AppHost secret | Value from `.env` |
+|---|---|
+| `Parameters:keycloak-admin-password` | `KC_BOOTSTRAP_ADMIN_PASSWORD` |
+| `Parameters:gameplay-client-secret` | `QUIZARENA_GAMEPLAY_CLIENT_SECRET` |
+
+From the repository root, use `dotnet user-secrets set <key> <value> --project src/QuizArena.AppHost` for each secret. The Keycloak user defaults to `admin`; set `KC_BOOTSTRAP_ADMIN_USERNAME` in the parent shell if the `.env` uses another value. Keycloak applies these settings on first import; a persistent realm retains its existing credentials.
+
+```powershell
+aspire run --apphost src/QuizArena.AppHost/QuizArena.AppHost.csproj
+```
+
+In the Aspire dashboard, check that SQL Server, its six databases, Keycloak, the six APIs, and the React client start. Each API migrates only its own database in this local workflow. Open the client at http://localhost:5173. Once Keycloak is healthy, provision the demo players from a second terminal:
+
+```powershell
+node --env-file=.env infra/oidc/provision-demo-users.mjs
+```
+
+The AppHost creates persistent local SQL Server and Keycloak data volumes. It uses Aspire service discovery for Gameplay's downstream API calls, and retains `/health` alongside the shared `/alive` liveness endpoints.
+
+To check standalone execution, stop the AppHost and run `dotnet run --project src/QuizArena.Identity.Api`. Check http://localhost:5101/health and http://localhost:5101/alive. Use the standalone setup below for database-backed features.
+
+The full guide is in [docs/milestone5/apphost.md](docs/milestone5/apphost.md). It covers the resource list, data volumes, stopping and cleanup, troubleshooting, and the recorded standalone proof.
+
+## Run locally without Aspire
 
 Prerequisites: .NET 10 SDK, SQL Server LocalDB (or set `QUIZARENA_TEST_SQLSERVER`), Docker Desktop, and Node 22+.
 

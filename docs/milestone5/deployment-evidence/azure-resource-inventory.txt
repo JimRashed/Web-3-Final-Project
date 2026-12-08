@@ -1,0 +1,42 @@
+Azure resource inventory for quizarena
+Captured December 5, 2026 (Toronto time)
+
+az resource list -g quizarena
+
+Name                                                    Location
+------------------------------------------------------  -------------
+QuizArenaRegistry                                       canadacentral
+quizarena-sql-westus3-11374736                          westus3
+quizarena-sql-westus3-11374736/master                   westus3
+quizarena-sql-westus3-11374736/QuizArenaIdentityDb      westus3
+quizarena-demo-vnet                                     westus3
+quizarena-sql-westus3-11374736/QuizArenaLobbyDb         westus3
+quizarena-sql-westus3-11374736/QuizArenaStatisticsDb    westus3
+quizarena-sql-westus3-11374736/QuizArenaQuestionBankDb  westus3
+quizarena-keycloak-pull                                 westus3
+quizarena-demo-env                                      westus3
+quizarena-sql-westus3-11374736/QuizArenaNotificationDb  westus3
+quizarena-sql-westus3-11374736/QuizArenaGameplayDb      westus3
+quizarena-sql-westus3-11374736/QuizArenaKeycloakDb      westus3
+keycloak                                                westus3
+aca_env_mi-tls5frhdiex7y                                westus3
+identity                                                westus3
+notification                                            westus3
+client                                                  westus3
+statistics                                              westus3
+lobby                                                   westus3
+questionbank                                            westus3
+gameplay                                                westus3
+
+az containerapp list -g quizarena
+
+Name          Running    External
+------------  ---------  ----------
+keycloak      Running    True
+identity      Running    False
+notification  Running    False
+client        Running    True
+lobby         Running    False
+statistics    Running    False
+questionbank  Running    False
+gameplay      Running    False

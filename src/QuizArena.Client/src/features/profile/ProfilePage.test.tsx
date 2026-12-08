@@ -195,6 +195,44 @@ describe('Profile page', () => {
       expect(new Headers(put?.[1]?.headers).get('Content-Type')).toBe('image/png');
     });
 
+    it('keeps the stored picture visible when a replacement is rejected', async () => {
+      objectUrls();
+      routeFetch({
+        'GET /api/users/me/picture': png(),
+        'PUT /api/users/me/picture': problem(400),
+        'GET /api/users/me': profile('Ada'),
+      });
+      await mount();
+      await screen.findByText('Ada');
+      expect(await screen.findByRole('img', { name: 'Your profile picture' })).toBeVisible();
+
+      fireEvent.change(chooser(), { target: { files: [file('image/png')] } });
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('Check the highlighted fields and try again.');
+      expect(screen.getByRole('img', { name: 'Your profile picture' })).toBeVisible();
+      expect(screen.getByText('Replace picture')).toBeVisible();
+    });
+
+    it('reloads the stored picture after a conflict instead of hiding it', async () => {
+      objectUrls();
+      const fetcher = routeFetch({
+        'GET /api/users/me/picture': inOrder(png(), png()),
+        'PUT /api/users/me/picture': problem(409),
+        'GET /api/users/me': profile('Ada'),
+      });
+      await mount();
+      await screen.findByText('Ada');
+      expect(await screen.findByRole('img', { name: 'Your profile picture' })).toBeVisible();
+
+      fireEvent.change(chooser(), { target: { files: [file('image/png')] } });
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('This item has changed. Refresh it before trying again.');
+      expect(await screen.findByRole('img', { name: 'Your profile picture' })).toBeVisible();
+      const pictureReads = fetcher.mock.calls.filter(([input, init]) =>
+        (!init?.method || init.method === 'GET') && String(input).endsWith('/api/users/me/picture'));
+      expect(pictureReads.length).toBeGreaterThanOrEqual(2);
+    });
+
     it('shows the permission message when the upload is refused', async () => {
       routeFetch({
         'GET /api/users/me/picture': problem(404),

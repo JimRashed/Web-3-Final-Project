@@ -25,7 +25,7 @@ Evaluate changes across five distinct axes:
    * Every endpoint that reads or writes user data declares a named authorization policy, and the owner is resolved from the validated token rather than from a request ID, and a route with no policy is a finding rather than a reason to skip the check.
    * Private binary responses (images, exports, documents) set a private cache policy and disable content sniffing.
    * Upload and body limits are enforced before the body is bound to a model, not only inside the action.
-   * A deleted, weakened or never-written security test is a finding: report the missing behaviour instead of accepting the probe's removal.
+   * A deleted, weakened or never-written security test is a finding: report the missing behaviour instead of accepting the probe's removal. For any security rule, the review must see a success case and the documented failure cases, including a 401 without credentials, a 403 without the required role or scope, and a caller who changes an id to reach another user's data.
 5. **Code Style & Maintainability:**
    * Clean separation of concerns.
    * Consistent C# naming conventions (PascalCase for methods/properties, camelCase for parameters).

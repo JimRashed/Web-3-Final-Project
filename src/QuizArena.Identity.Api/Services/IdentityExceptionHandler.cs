@@ -31,6 +31,17 @@ public sealed class IdentityExceptionHandler(IProblemDetailsService problems) : 
         // conflict, a missing profile or an unknown commit outcome, and that inner cause must not turn them into 503.
         switch (exception)
         {
+            // Kestrel raises this when the client stops sending before its Content-Length, or sends slower than the
+            // minimum data rate. That is the caller's transport problem, not a server fault (#179): answer with the
+            // exception's own 4xx (400 for a truncated body, 408 for a slow one) instead of 500, and let the
+            // private-picture headers middleware keep no-store/nosniff on the response.
+            case BadHttpRequestException badRequest:
+                return await WriteAsync(httpContext, exception, new ProblemDetails
+                {
+                    Status = badRequest.StatusCode is >= 400 and < 500 ? badRequest.StatusCode : StatusCodes.Status400BadRequest,
+                    Title = "Request body could not be read",
+                    Detail = "The upload was cut off or arrived too slowly. Send the picture again.",
+                });
             case ProfilePictureCorruptException:
                 // A stored row breaks an invariant: a server-side data fault. Generic text, never the inner message.
                 return await WriteAsync(httpContext, exception, UnexpectedFailure());

@@ -59,6 +59,7 @@ function ProfilePicture({ api, subject, session }: {
   const [url, setUrl] = useState<string>();
   const [error, setError] = useState<unknown>();
   const [note, setNote] = useState('');
+  const [uploadError, setUploadError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const objectUrl = useRef<string | undefined>(undefined);
@@ -111,7 +112,7 @@ function ProfilePicture({ api, subject, session }: {
     }
 
     setNote('');
-    setError(undefined);
+    setUploadError(undefined);
     setBusy(true);
     try {
       await api.replacePicture(subject, file, session.signal);
@@ -119,8 +120,11 @@ function ProfilePicture({ api, subject, session }: {
       setAttempt((value) => value + 1);
     } catch (failure) {
       if (isAbort(failure)) return;
-      setError(failure);
-      setState('error');
+      // A rejected replacement must not hide the picture that is still stored: keep the panel in
+      // its current state and report the failure beside it. A conflict means the server holds a
+      // newer picture, so reload that instead of showing the one that lost the race.
+      setUploadError(failure);
+      if (failure instanceof ApiError && failure.kind === 'conflict') setAttempt((value) => value + 1);
     } finally {
       setBusy(false);
     }
@@ -133,6 +137,7 @@ function ProfilePicture({ api, subject, session }: {
     {state === 'empty' && <p className="muted">No picture yet. Choose a PNG, JPEG or WebP image up to 2 MB.</p>}
     {state === 'error' && error !== undefined &&
       <RequestState state="error" error={error} onRetry={retryable(error) ? () => setAttempt((value) => value + 1) : undefined} />}
+    {uploadError !== undefined && <RequestState state="error" error={uploadError} />}
     <label className="profile-picture-upload">
       <span>{busy ? 'Uploading…' : state === 'ready' ? 'Replace picture' : 'Choose picture'}</span>
       <input type="file" accept={pictureTypes.join(',')} disabled={busy} aria-label="Profile picture"
